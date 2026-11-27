@@ -15,6 +15,7 @@ TRANSLATIONS: dict[str, str] = {
     "mortality_opening": "Assessment of diagnosis and risk of adverse outcome in patients with {name}: ",
     "mortality_0": "the risk of adverse outcome is low or non-existent.\n\n",
     "mortality_1": "the risk of adverse outcome is present. \n\n",
+    "classifier_answer": "Classification of {name}: {subtype}. The model is {percent} certain.",
     "recommendations_1": "Given the analysis results that will follow, what would you recommend to normalize the results and lower the chance of disease occurrence?",
     "recommendations_2": "Take into account that the person has worked in {condition_name} for {condition_duration}.",
     "recommendations_3": "Explain each recommendation in detail. \n The analysis:\n {analysis}",

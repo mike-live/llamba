@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 
 class MortalityPredictor(Module):
-    def __init__(self, model, disease_name, **kwargs):
+    def __init__(self, model, disease_name: str, **kwargs):
         super().__init__(**kwargs)
         self.name = disease_name
         self.mortality_predictor = model
