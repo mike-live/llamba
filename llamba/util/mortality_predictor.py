@@ -7,6 +7,7 @@ class MortalityPredictor(Module):
     def __init__(self, model, disease_name: str, **kwargs):
         super().__init__(**kwargs)
         self.name = disease_name
+        self.module_type = "mortality_predictor"
         self.mortality_predictor = model
 
     # Accepts data as a pandas DataFrame, containing necessary features and their values
@@ -17,4 +18,5 @@ class MortalityPredictor(Module):
             self.answer += get_string("mortality_1")
         else:
             self.answer += get_string("mortality_0")
+        #self.describe_feats()
         return {'analysis': self.answer}

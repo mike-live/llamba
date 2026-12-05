@@ -18,8 +18,7 @@ class LlambaConnector:
         set_language(Lang.EN if self.language == 'en' else Lang.RU)
         self.document_repo = None
 
-    def specify_clock_name(self, name: str, doi: str):
-        self.clock = Clock(name, doi)
+    
     
     def specify_db(self, document_repo: DocumentRepoQdrant):
         self.document_repo = document_repo
@@ -34,11 +33,13 @@ class LlambaConnector:
 
     # Analysis
     def analyze(self, data: pd.DataFrame, **kwargs):
-        self.analysis = self.module_coordinator.analyze(data=data, 
-                                                        clock=self.clock, 
+        self.analysis = self.module_coordinator.analyze(data=data,
                                                         document_repo=self.document_repo,
                                                         condition=self.condition, 
                                                         **kwargs)
+        print("Raw analysis")
+        print(self.analysis)
+        print("---------")
         formatted_analysis = self.format_answer()
         return {'analysis': formatted_analysis}
     

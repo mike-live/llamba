@@ -12,10 +12,11 @@ TRANSLATIONS: dict[str, str] = {
     "inflammatory_risk": "How likely you are to get the following inflammatory diseases. \n\n",
     "context": "Use the following information as context: {context}",
     "clock": "Use {clock_name} (DOI: {clock_doi}) for a reference as an immunological clock. ",
-    "mortality_opening": "Assessment of diagnosis and risk of adverse outcome in patients with {name}: ",
+    "mortality_opening": "\n\nMortality predictor for {name}\n\nAssessment of diagnosis and risk of adverse outcome in patients with {name}: ",
     "mortality_0": "the risk of adverse outcome is low or non-existent.\n\n",
     "mortality_1": "the risk of adverse outcome is present. \n\n",
-    "classifier_answer": "Classification of {name}: {subtype}. The model is {percent} certain.",
+    "classifier_module_intro": "\n\nDisease classifier for {name}\n\n",
+    "classifier_answer": "Classification of {name}: {subtype}. The model is {percent:.1f} certain.\n",
     "recommendations_1": "Given the analysis results that will follow, what would you recommend to normalize the results and lower the chance of disease occurrence?",
     "recommendations_2": "Take into account that the person has worked in {condition_name} for {condition_duration}.",
     "recommendations_3": "Explain each recommendation in detail. \n The analysis:\n {analysis}",
@@ -26,7 +27,6 @@ TRANSLATIONS: dict[str, str] = {
         "3) Give a short description for each most influential parameter and what it means if the value is greater/smaller than normal." \
         "4) Provide information about the risk of disease occurrence as a table with the Disease, Risk, Comments columns." \
         "5) Describe in detail how each disease is associated with parameters." \
-        "6) Add any auxiliary data that from the Additional analysis part of the report."
         "Make sure that the structured report is in English." \
         "The report is as follows: {analysis}"
 }

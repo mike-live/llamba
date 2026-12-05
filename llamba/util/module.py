@@ -1,11 +1,13 @@
 from llamba.chatmodels.chat_model import BaseChatModel
 from llamba.util.strings.language_manager import get_string
 from llamba.util.clock import Clock
+from importlib.resources import files
 import pandas as pd
 
 class Module:
     def __init__(self, feats: list[str]):
         self.name = ""
+        self.module_type = ""
         self.chat_model = BaseChatModel()
         self.document_repo = None
         self.clock: Clock = ""
@@ -13,6 +15,22 @@ class Module:
         self.answer = ""
         self.feats = feats
         self.language = "ru"
+        self.clock = None
+
+        
+    def specify_clock_name(self, name: str, doi: str):
+        self.clock = Clock(name, doi)
+
+    def describe_feats(self):
+        answer = ""
+        column_name = "Description-RU" if self.language == "ru" else "Description-EN"
+        path = files("llamba") / "data" / "parameter-descriptions.xlsx"
+        descriptions_df = pd.read_excel(path)
+        feats_description = descriptions_df[descriptions_df["Parameter"].isin(self.feats)]
+        mapping = feats_description.set_index("Parameter")[column_name].to_dict()
+        for key, value in mapping.items():
+            answer += f"{key}: \n {value}\n"
+        self.answer += answer
 
     # Prompt querying
     def query_prompt(self, prompt: str):

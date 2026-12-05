@@ -16,10 +16,8 @@ class ModuleCoordinator:
         for key, value in kwargs.items():
             setattr(module, key, value)
         module.chat_model = chat_model
-        self.modules[module.name] = module
-
-    def get_module(self, tag):
-        return self.modules[tag]
+        module_id = module.name + '-' + module.module_type
+        self.modules[module_id] = module
 
     def analyze(self, data: pd.DataFrame, **kwargs) -> str:
         full_analysis = ""
