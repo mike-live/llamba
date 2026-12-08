@@ -2,10 +2,11 @@ from llamba.chatmodels.chat_model import BaseChatModel
 from llamba.util.strings.language_manager import get_string
 from llamba.util.clock import Clock
 from importlib.resources import files
+from typing import Callable
 import pandas as pd
 
 class Module:
-    def __init__(self, feats: list[str]):
+    def __init__(self, feats: list[str], prepare_data: Callable = None):
         self.name = ""
         self.module_type = ""
         self.chat_model = BaseChatModel()
@@ -16,7 +17,7 @@ class Module:
         self.feats = feats
         self.language = "ru"
         self.clock = None
-
+        self.prepare_data = prepare_data
         
     def specify_clock_name(self, name: str, doi: str):
         self.clock = Clock(name, doi)

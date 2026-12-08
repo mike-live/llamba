@@ -37,9 +37,6 @@ class LlambaConnector:
                                                         document_repo=self.document_repo,
                                                         condition=self.condition, 
                                                         **kwargs)
-        print("Raw analysis")
-        print(self.analysis)
-        print("---------")
         formatted_analysis = self.format_answer()
         return {'analysis': formatted_analysis}
     

@@ -14,6 +14,7 @@ class DiseaseClassifier(Module):
         self.subtype, self.subtype_txt = self.predict_subtype(data)
         subtype_probability = self.predict_subtype_probability(data)
         self.answer += get_string("classifier_answer", name=self.name, subtype=self.subtype_txt, percent=subtype_probability)
+        self.answer += '\n' + self.explain(data)
         #self.describe_feats()
         return {'analysis': self.answer}
 
@@ -24,3 +25,15 @@ class DiseaseClassifier(Module):
     def predict_subtype_probability(self, data: pd.DataFrame, **kwargs):
         subtype_probability = self.model.predict_subtype_proba(data)
         return subtype_probability[0][self.subtype][0] * 100
+
+    def produce_explanation_prompt(self, data: pd.DataFrame):
+        explanation_prompt = get_string("classification_explanation_prompt", name=self.name)
+        for feat in self.feats:
+            feat_data = f"{feat}: {data[feat]}\n"
+        explanation_prompt += '\n' + feat_data
+        return explanation_prompt
+    
+    def explain(self, data):
+        explanation_prompt = self.produce_explanation_prompt(data)
+        explanation = self.query_prompt(explanation_prompt)
+        return explanation

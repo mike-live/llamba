@@ -18,5 +18,20 @@ class MortalityPredictor(Module):
             self.answer += get_string("mortality_1")
         else:
             self.answer += get_string("mortality_0")
+
+        if self.clock:
+            self.answer += '\n' + self.explain(data)
         #self.describe_feats()
         return {'analysis': self.answer}
+
+    def produce_explanation_prompt(self, data: pd.DataFrame):
+        explanation_prompt = get_string("mortality_explanation_prompt", name=self.name)
+        for feat in self.feats:
+            feat_data = f"{feat}: {data[feat]}\n"
+        explanation_prompt += '\n' + feat_data
+        return explanation_prompt
+
+    def explain(self, data):
+        explanation_prompt = self.produce_explanation_prompt(data)
+        explanation = self.query_prompt(explanation_prompt)
+        return explanation

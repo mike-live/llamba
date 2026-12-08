@@ -15,30 +15,30 @@ class BioAgeModule(Module):
         self.bioage_model = model
 
     def analyze(self, data: pd.DataFrame, **kwargs):
-            analyze_feats = kwargs.get('analyze_feats', False)
-            analyze_risks = kwargs.get('analyze_risks', False)
+        analyze_feats = kwargs.get('analyze_feats', False)
+        analyze_risks = kwargs.get('analyze_risks', False)
 
-            device = kwargs.get('device', 'cpu')
+        device = kwargs.get('device', 'cpu')
 
-            data['bio_age'] = self.bioage_model.inference(data=data.drop(['Age'], axis=1), device=device)
-            self.bio_age = data['bio_age'].values[0]
-            self.acceleration = data['bio_age'].values - data['Age'].values
-            
-            self.top_n = kwargs.get('top_n', None)
-            train_data = kwargs.get('train_data', None)
-            predict_func = kwargs.get('predict_func', None)
-    
-            self.answer += self.produce_basic_answer()
-            # If we want to get info about features like what they mean and what their increased/decreased levels mean
-            if analyze_feats:
-                if not train_data.empty and self.top_n and predict_func != None:
-                    self.advanced_analysis(data, train_data, predict_func)
-                    self.answer += self.produce_advanced_answer()
-                    if analyze_risks:
-                        self.risk_analysis()
-                        self.answer += self.produce_risk_answer()
-    
-            return {"analysis": self.answer, "acceleration": self.acceleration[0]}
+        data['bio_age'] = self.bioage_model.inference(data=data.drop(['Age'], axis=1), device=device)
+        self.bio_age = data['bio_age'].values[0]
+        self.acceleration = data['bio_age'].values - data['Age'].values
+        
+        self.top_n = kwargs.get('top_n', None)
+        train_data = kwargs.get('train_data', None)
+        predict_func = kwargs.get('predict_func', None)
+
+        self.answer += self.produce_basic_answer()
+        # If we want to get info about features like what they mean and what their increased/decreased levels mean
+        if analyze_feats:
+            if not train_data.empty and self.top_n and predict_func != None:
+                self.advanced_analysis(data, train_data, predict_func)
+                self.answer += self.produce_advanced_answer()
+                if analyze_risks:
+                    self.risk_analysis()
+                    self.answer += self.produce_risk_answer()
+
+        return {"analysis": self.answer, "acceleration": self.acceleration[0]}
 
     # Prompt creation
     def produce_feat_analysis_prompts(self, top_n, data, feats, values):
@@ -53,12 +53,12 @@ class BioAgeModule(Module):
         return prompts     
       
     def produce_risk_prompt(self, disease: Disease):
-            disease_prompt = ""
-            disease_prompt += get_string("disease_risk_prompt_1", disease_short_name=disease.short_name, disease_icd=disease.icd)
-            for i in range(self.top_n):
-                disease_prompt += get_string("disease_risk_prompt_2", param=self.top_shap['feats'][i], value=self.top_shap['data'][i], acc=self.top_shap['values'][i])
-                
-            return disease_prompt
+        disease_prompt = ""
+        disease_prompt += get_string("disease_risk_prompt_1", disease_short_name=disease.short_name, disease_icd=disease.icd)
+        for i in range(self.top_n):
+            disease_prompt += get_string("disease_risk_prompt_2", param=self.top_shap['feats'][i], value=self.top_shap['data'][i], acc=self.top_shap['values'][i])
+            
+        return disease_prompt
 
     def produce_risk_prompts(self):
         disease_list = inflammatory_disease_list(lang=self.language)
@@ -80,10 +80,10 @@ class BioAgeModule(Module):
         return answer
 
     def advanced_analysis(self, data: pd.DataFrame, train_data: pd.DataFrame, predict_func: Callable):
-                feats = data.drop(['Age', 'bio_age'], axis=1).columns.to_list()
-                self.top_shap = self.bioage_model.get_top_shap(self.top_n, data.drop(['bio_age'], axis=1), feats, train_data, predict_func)
-                self.feat_prompts = self.produce_feat_analysis_prompts(top_n=self.top_n, data=self.top_shap['data'], feats=self.top_shap['feats'], values=self.top_shap['values'])
-                return {"analysis": self.answer, "acceleration": self.acceleration[0], "features": feats}  
+        feats = data.drop(['Age', 'bio_age'], axis=1).columns.to_list()
+        self.top_shap = self.bioage_model.get_top_shap(self.top_n, data.drop(['bio_age'], axis=1), feats, train_data, predict_func)
+        self.feat_prompts = self.produce_feat_analysis_prompts(top_n=self.top_n, data=self.top_shap['data'], feats=self.top_shap['feats'], values=self.top_shap['values'])
+        return {"analysis": self.answer, "acceleration": self.acceleration[0], "features": feats}  
 
     def produce_advanced_answer(self):
         answer = get_string("more_info")
@@ -96,5 +96,5 @@ class BioAgeModule(Module):
         return answer
 
     def risk_analysis(self):
-            self.risk_prompts = self.produce_risk_prompts()
-            return
+        self.risk_prompts = self.produce_risk_prompts()
+        return

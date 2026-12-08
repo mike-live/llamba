@@ -25,6 +25,8 @@ class ModuleCoordinator:
             for key, value in kwargs.items():
                 setattr(module, key, value)
             module_data = data[module.feats]
+            if module.prepare_data:
+                module_data = module.prepare_data(module_data)
             analysis = module.analyze(module_data, **kwargs)
             full_analysis += analysis['analysis']
             if module_name == 'bioage':
