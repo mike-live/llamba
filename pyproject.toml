@@ -27,12 +27,9 @@ scikit-learn = "1.5.2"
 openpyxl = "3.1.5"
 requests = "^2.32.5"
 qdrant-client = {version = "^1.16.1", extras = ["fastembed"]}
-llamba-library = {git = "git@github.com:SermanVS/llamba_library.git", rev = "stage2"}
+typing-extensions = "^4.15.0"
+openai = "^3.65.0"
 
-[[tool.poetry.source]]
-name = "torch"
-url = "https://download.pytorch.org/whl/cpu"
-priority = "supplemental"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.3"
