@@ -17,7 +17,6 @@ class DocumentRepoQdrant:
         self.dense_field = dense_field
         self.sparse_vectorizer = sparse_vectorizer
         self.sparse_field = sparse_field
-        self.mode = "hybrid" if self.sparse_vectorizer else "dense"
 
     def check_connection(self):
         return True if self.client.get_collection(self.collection_name) else False
