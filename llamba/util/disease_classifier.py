@@ -15,6 +15,8 @@ class DiseaseClassifier(Module):
         subtype_probability = self.predict_subtype_probability(data)
         self.answer += get_string("classifier_answer", name=self.name, subtype=self.subtype_txt, percent=subtype_probability)
         self.answer += '\n' + self.explain(data)
+        if self.shap and self.shap_radical:
+            self.answer += self.analyze_shap()
         #self.describe_feats()
         return {'analysis': self.answer}
 

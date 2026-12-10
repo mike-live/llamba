@@ -21,6 +21,8 @@ class MortalityPredictor(Module):
 
         if self.clock:
             self.answer += '\n' + self.explain(data)
+        if type(self.shap) is pd.DataFrame and type(self.shap_radicals) is pd.DataFrame:
+            self.answer += self.analyze_shap()
         #self.describe_feats()
         return {'analysis': self.answer}
 
