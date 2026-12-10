@@ -27,6 +27,8 @@ scikit-learn = "1.5.2"
 openpyxl = "3.1.5"
 requests = "^2.32.5"
 qdrant-client = "^1.16.1"
+typing-extensions = "^4.15.0"
+openai = "^3.65.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.3"
